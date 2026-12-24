@@ -42,6 +42,8 @@
 3. 本脚本**不包含**进程注入、抓包、逆向工程、内存读写、验证码绕过、多账号 / 代理轮换、反检测对抗等任何手段；也**不会**绕过客户端的 RawInput / DirectInput 输入加固或行为风控。若客户端做了上述加固，脚本在前台也可能点不动，这属于脚本本身无法解决的限制。
 4. 请在遵守目标软件用户协议与当地法律法规的前提下，仅在你自己拥有合法权限的环境中参考本代码。
 
+> 此外，`run` 模式启动时，程序会在命令行控制台打印上述免责与使用限制；在可交互终端中，需按回车确认后才开始运行（`Ctrl+C` 可直接退出）。
+
 ---
 
 ## ✨ 功能简介
@@ -86,7 +88,7 @@ tt-auto-room-publisher/
 ├── requirements.txt        # Python 依赖清单
 ├── templates/              # 模板按钮截图目录（运行时生成，不随仓库提交）
 ├── .gitignore
-├── LICENSE                 # GPL-3.0 开源协议全文
+├── LICENSE                 # GPL-3.0 开源协议声明
 └── README.md               # 本说明文件
 ```
 
@@ -110,6 +112,20 @@ pip install pyautogui opencv-python numpy pywin32 pillow
 ```powershell
 python -m pywin32_postinstall -install
 ```
+
+## 🧃 打包成 exe（可选）
+
+需要把脚本打包为单个 Windows 可执行文件时，在已安装上述依赖的环境里执行：
+
+```powershell
+pip install pyinstaller
+pyinstaller --onefile --console --name tt-auto-room-publisher tt_auto_publish.py
+```
+
+- 打包产物在 `dist\` 目录下；模板按钮截图（`templates\*.png`）仍需使用者在运行时按「快速上手」自行框选，不打进 exe。
+- 预编译的 `.exe` 属于二进制附件，**不提交到仓库主干**（`.gitignore` 已排除 `*.exe`）；如对外分发，请通过 GitHub Releases 以附件形式上传，由使用者自行下载并自行承担运行风险。
+- 打包环境与运行环境需同为 Windows；macOS / Linux 上无法打出可在 Windows 运行的 exe。
+- 自动化类打包程序可能被部分杀毒软件误报，使用者需自行判断并加入信任。
 
 ## 🚀 快速上手
 
