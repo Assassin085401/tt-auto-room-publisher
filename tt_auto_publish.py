@@ -759,6 +759,30 @@ def wait_with_countdown(seconds):
         print("\r距离下一轮还有 00:00，开始执行……", flush=True)
 
 
+def print_disclaimer():
+    """在命令行醒目打印启动免责声明与使用限制（保护作者，使用者需先知悉）。"""
+    banner = (
+        "=" * 68 + "\n"
+        "  TT 语音（开黑版）桌面自动化演示脚本 · 启动声明与使用限制\n"
+        "=" * 68 + "\n"
+        "  1. 本脚本仅供编程学习与自动化原理演示，禁止用于任何商业用途或真实业务。\n"
+        "  2. 目标客户端用户协议通常禁止自动化操作；使用本脚本存在账号被限制、\n"
+        "     封禁等风险，由此造成的一切后果由使用者自行承担，作者不承担任何责任。\n"
+        "  3. 软件按「现状（AS IS）」提供，不附带任何明示或默示担保（包括但不限于\n"
+        "     可用性、准确性、适销性或特定用途适用性）。\n"
+        "  4. 仅适配 TT 语音「开黑版」Windows 电脑客户端；不适用于「娱乐版」PC 端，\n"
+        "     也不适用于手机 App、模拟器投屏或网页版。\n"
+        "  5. 本脚本不含进程注入、抓包、逆向工程、内存读写、验证码绕过、\n"
+        "     多账号/代理轮换或反检测对抗，也不绕过客户端输入加固与行为风控。\n"
+        "  6. 使用者须遵守目标软件用户协议及当地法律法规；违规或不当使用由\n"
+        "     使用者自负其责。\n"
+        "  7. 版权署名：Assassin085401\n"
+        "     主页：https://github.com/Assassin085401\n"
+        "=" * 68
+    )
+    print(banner)
+
+
 def main_loop():
     """主循环：每轮结束后随机等待，再进入下一轮；Ctrl+C 优雅退出。"""
     log.info("启动完成 | 目标窗口：%s | 模板：%s | 置信度：%.2f | 基础间隔：%.0f 秒（±%.0f%%）",
@@ -947,6 +971,13 @@ if __name__ == "__main__":
     elif MODE == "capture_template_3":
         capture_template(TEMPLATE_PUBLISHING)
     elif MODE == "run":
+        print_disclaimer()
+        if sys.stdout.isatty():
+            try:
+                input("阅读完毕，按 Enter 继续启动（Ctrl+C 退出）...")
+            except KeyboardInterrupt:
+                print("\n已取消启动")
+                sys.exit(0)
         main_loop()
     else:
         log.error("未知 MODE：%s（可选 run / watch_title / pick_coord / capture_template / capture_template_2）", MODE)
