@@ -1,0 +1,25 @@
+# 打包产物（不提交二进制 exe）
+*.exe
+build/
+dist/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 运行时生成的模板截图（含本机界面信息，不随仓库提交）
+templates/*.png
+templates/*.jpg
+templates/*.jpeg
+
+# 日志
+*.log
+
+# 编辑器
+.idea/
+.vscode/
+
+# 系统
+.DS_Store
+Thumbs.db
